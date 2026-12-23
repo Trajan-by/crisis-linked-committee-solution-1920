@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>1920年希土战争历史联动委员会 · 主持软件使用手册</title>
+<style>
+  @page { size: A4; margin: 18mm 16mm; }
+  body { font-family: "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; font-size: 10.5pt; line-height: 1.75; color: #1a1a1a; }
+  h1 { font-size: 20pt; margin: 0 0 4mm; border-bottom: 2px solid #222; padding-bottom: 3mm; }
+  h2 { font-size: 13pt; margin: 7mm 0 2mm; padding-left: 3mm; border-left: 4px solid #222; }
+  h3 { font-size: 11pt; margin: 4mm 0 1mm; }
+  p { margin: 1.5mm 0; }
+  table { border-collapse: collapse; width: 100%; margin: 2mm 0 3mm; font-size: 9.5pt; }
+  th, td { border: 1px solid #999; padding: 2mm 2.5mm; text-align: left; vertical-align: top; }
+  th { background: #eee; font-weight: 600; }
+  code { font-family: Consolas, monospace; background: #f2f2f2; padding: 0 1mm; }
+  pre { background: #f6f6f6; border: 1px solid #ddd; padding: 3mm; font-size: 9pt; line-height: 1.5; white-space: pre-wrap; }
+  .tip { background: #fffbe6; border-left: 4px solid #d4a017; padding: 2mm 3mm; margin: 2mm 0; }
+  .meta { color: #666; font-size: 9pt; margin-bottom: 6mm; }
+  ol, ul { margin: 1mm 0 2mm; padding-left: 6mm; }
+  li { margin: 0.8mm 0; }
+</style>
+</head>
+<body>
+
+<h1>主持软件使用手册</h1>
+<p class="meta">1920 年希土战争历史联动委员会 · 依据《议事规则（定稿）》一百五十条</p>
+
+<h2>一、这是什么</h2>
+<p>一台电脑、一块投影，由主席一人从头到尾主持整场会议：点名、议程、质询、动议、表决、辩论、议案审议、内阁会议，全程留痕。软件不需要登录，也不需要按席位注册。</p>
+<table>
+  <tr><th style="width:30%">适用对象</th><td>主席（议长）与主席团；代表只观看投影，不操作软件</td></tr>
+  <tr><th>会场</th><td>英国、法国（议会制）；希腊、土耳其（内阁制）</td></tr>
+  <tr><th>席位</th><td>四国合计 64 席；希腊含 9 名内阁大臣与 7 名非内阁主官</td></tr>
+  <tr><th>票仓</th><td>英国 634、法国 613；差额为可调的主席团代管票</td></tr>
+</table>
+
+<h2>二、启动</h2>
+<ol>
+  <li>解压压缩包到任意目录。</li>
+  <li>双击 <code>start.bat</code>；或在本目录执行 <code>node server.js</code>。</li>
+  <li>浏览器打开 <code>http://127.0.0.1:8741</code>；投影用局域网地址 <code>http://本机IP:8741</code>。</li>
+  <li>结束：在终端按 <code>Ctrl + C</code>。</li>
+</ol>
+<p>换端口：<code>set PORT=9000 &amp;&amp; node server.js</code></p>
+
+<h2>三、界面结构</h2>
+<p>顶栏从左到右：委员会名 · 会场切换（英/法/希/土）· 时间轴 · 议会/政府 模式 · 投影 / 提示。</p>
+<p>左栏分三段：<b>主席台</b>（议会 5 项或政府 3 项）、<b>会务</b>（名册 / 规则 / 设置）、<b>会场详情</b>与<b>投影大屏</b>。</p>
+<table>
+  <tr><th style="width:22%">面板</th><th style="width:12%">快捷键</th><th>用途</th></tr>
+  <tr><td>发言名单</td><td>1</td><td>安排发言顺序、点名发言、单人计时、让渡</td></tr>
+  <tr><td>动议</td><td>2</td><td>待处理动议队列（按第四十条排序）、提出动议</td></tr>
+  <tr><td>点名</td><td>3</td><td>缺席 / 出席 / 出席并投票 三态，议程，流程推进</td></tr>
+  <tr><td>表决</td><td>4</td><td>进行中表决（含唱名计票）、表决记录、票仓调整</td></tr>
+  <tr><td>起草</td><td>5</td><td>议案工作台：逐条审议、修正案、最终文本</td></tr>
+</table>
+<p>切到「政府」模式后，左栏变为：内阁会议 / 决定与任免 / 决议起草。</p>
+
+<h2>四、会前准备</h2>
+<h3>1. 核对名册</h3>
+<p>左栏「名册」。可单条增删改，也可从表格粘贴批量导入。每席标注议员或官员：议员享表决权，官员可列席发言但无表决权。</p>
+<h3>2. 设置票仓（如需要）</h3>
+<p>进入「表决」面板顶部「票仓」，点「调整票仓」：</p>
+<ul>
+  <li><b>总票仓</b>：表决门槛按它计算，即 floor(总票仓 ÷ 2) + 1</li>
+  <li><b>主席团代管票</b>：总票仓减去议员个人合计的差额，可分别指定赞成 / 反对 / 弃权</li>
+  <li><b>各席票权</b>：一行一个「姓名=票权」，只改要改的行</li>
+</ul>
+
+<h2>五、一场会的流程</h2>
+<h3>1. 开会与点名</h3>
+<p>动议面板点「宣布开会」，再到「点名」点「全部出席并投票」或逐个点三态。法定人数为在册议员的三分之二，未达法定时状态条会标红。</p>
+<h3>2. 议程与质询</h3>
+<p>点名面板下方逐项勾选议程。质询在动议面板或议事厅发起：一次主质询，可追加一次补充质询（第三十条），第二次补充会被拒绝。</p>
+<h3>3. 提出动议</h3>
+<p>动议面板「＋动议」，选择类型并填写必填项。提出后需受理（无人附议时用「代附议」）。多项动议同时待处理时，系统按第四十条的八级顺序自动排队。</p>
+<h3>4. 表决</h3>
+<p>受理后开表决，可选用口头、举手表决或唱名。关闭表决后系统自动判定是否通过，并把结果写回动议。</p>
+<table>
+  <tr><th style="width:26%">表决基数</th><th>适用</th></tr>
+  <tr><td>按出席人数</td><td>程序性、辩论类动议</td></tr>
+  <tr><td>按议会总票仓</td><td>政治类、实质性动议（缺席票权仍计入，第五十九条）</td></tr>
+</table>
+<p>「出席并投票」的议员不得弃权（第六十条）。</p>
+
+<h3>5. 辩论与磋商（关键顺序）</h3>
+<pre>动议通过 → 不会自动计时
+        ↓
+发言名单面板：勾选出席议员 / 政府官员 → 按勾选顺序生成
+        ↓
+可「按点名顺序全员加入」、提案人置首或置尾、上移下移
+        ↓
+主席点「点到 XX · 开始计时」→ 整场计时与单人计时同时启动
+        ↓
+每位到点自动归零，主席点下一位</pre>
+<div class="tip">顺序颠倒是常见错误：先排名单，再点名；名单未排完之前不会走表。</div>
+
+<h3>6. 议案与文件审议</h3>
+<p>起草面板分三栏：左侧草案列表，中间逐条审阅，右侧流程与修正案。</p>
+<ol>
+  <li><b>新建草案</b>：填写名称、序言、条文（每行一条，自动编号）。</li>
+  <li><b>审核分发</b>：议长确认后分发全体。</li>
+  <li><b>介绍编号</b>：通过介绍草案动议后获得编号，此后正文锁定，只能走修正案。</li>
+  <li><b>逐条审议</b>：逐条宣读，可就本条提修正案，提案人可回应。</li>
+  <li><b>修正案处置</b>：无异议则纳入；有异议置括号待定；也可付诸表决。<b>存在待定时系统禁止进入最终表决</b>（第四十八条）。</li>
+  <li><b>最终文本</b>：自动合并已纳入与已通过的修正案，待定项显示在括号内。议长确认后付诸最终表决。</li>
+</ol>
+
+<h3>7. 内阁会议（希腊、土耳其）</h3>
+<p>切到「政府」模式：召集会议、添加待议事项、形成决议。决议须阁员同意后由阁首批准才生效（第八十五条）。大臣任免按在任大臣三分之二或阁首加过半数判定（第七十二条）。</p>
+
+<h2>六、投影大屏</h2>
+<p>顶栏「投影」或左栏「投影大屏」，新标签页打开，只读显示：流程、出席、倒计时、发言名单、正在表决的票数。适合投到大屏，主席台另开一个窗口操作。</p>
+
+<h2>七、数据与备份</h2>
+<table>
+  <tr><th style="width:26%">内容</th><td>全部会议状态存于 <code>data/state.json</code>，每 400 毫秒落盘一次</td></tr>
+  <tr><th>备份</th><td>复制该文件即可</td></tr>
+  <tr><th>恢复出厂</th><td>删除该文件后重启软件</td></tr>
+</table>
+
+<h2>八、常见问题</h2>
+<table>
+  <tr><th style="width:32%">现象</th><th>处理</th></tr>
+  <tr><td>页面样式错乱或按钮无反应</td><td>Ctrl + F5 强制刷新，清除缓存</td></tr>
+  <tr><td>动议受理时提示「须至少一名议员附议」</td><td>点旁边的「代附议」，由议长代为附议后受理</td></tr>
+  <tr><td>辩论已通过但不走表</td><td>这是正确行为，须先在发言名单排好顺序并点第一位</td></tr>
+  <tr><td>议案无法进入最终表决</td><td>查看「最终文本」区是否仍有待定修正案，先处理完毕</td></tr>
+  <tr><td>议会卡在「表决中」</td><td>面板顶部出现「作废未完成表决」，点击即恢复开会状态</td></tr>
+  <tr><td>投影机与主席台显示不一致</td><td>两边各刷新一次，数据每 2 秒同步</td></tr>
+</table>
+
+<h2>九、规则依据速查</h2>
+<table>
+  <tr><th style="width:16%">条号</th><th>内容</th></tr>
+  <tr><td>29</td><td>点名与法定人数（三分之二）</td></tr>
+  <tr><td>30</td><td>质询与一次补充质询</td></tr>
+  <tr><td>39</td><td>动议通过条件表，非整数向上取整</td></tr>
+  <tr><td>40</td><td>多项动议的八级处理顺序</td></tr>
+  <tr><td>43–44</td><td>议案提交、审核分发、正式磋商</td></tr>
+  <tr><td>46</td><td>逐条宣读、提案人回应</td></tr>
+  <tr><td>47–48</td><td>修正案与括号待定</td></tr>
+  <tr><td>51–52</td><td>修正案表决顺序、分段表决</td></tr>
+  <tr><td>54</td><td>最终文本与实质表决</td></tr>
+  <tr><td>58–60</td><td>表决基数、缺席票权、不得弃权</td></tr>
+  <tr><td>72</td><td>大臣任免门槛</td></tr>
+  <tr><td>85</td><td>跨部门决议须阁首批准</td></tr>
+  <tr><td>140–141</td><td>问题裁决与学团复核</td></tr>
+</table>
+
+<p style="margin-top:8mm;color:#666;font-size:9pt;">本手册对应软件版本：四国 64 席、英 634 / 法 613 票仓。技术细节见 <code>README.md</code>。</p>
+
+</body>
+</html>

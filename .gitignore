@@ -1,0 +1,16 @@
+# 运行时数据（会议状态、存档、自动备份）
+data/
+# 便携包内的 Node 运行时
+node/
+# 构建产物与截图
+dist/
+shots/
+docs/preview*/
+docs/pv/
+# 压缩包
+*.zip
+
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+*.log

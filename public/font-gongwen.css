@@ -1,0 +1,45 @@
+/* =========================================================================
+ * 公文宋体：正文用宋体，标题用黑体，数字用等宽
+ * 参考《党政机关公文格式》GB/T 9704：正文仿宋、一级标题黑体、二级楷体
+ * 本系统以宋体为正文主体，兼顾屏幕可读性
+ * ========================================================================= */
+:root {
+  --font: "SimSun", "宋体", "Songti SC", "STSong", "Noto Serif CJK SC", serif;
+  --font-head: "SimHei", "黑体", "Heiti SC", "Microsoft YaHei", sans-serif;
+}
+
+html, body {
+  font-family: "SimSun", "宋体", "Songti SC", "STSong", "Noto Serif CJK SC", serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 正文与表格统一宋体 */
+.card-b, .card-h h3, .tbl, .tbl td, .agenda li, .kv, .kv b, .kv span,
+.none, .preamble, .clauses li, .plan-i, .dl-item, .scr-t, .finaltxt pre,
+.rc-name, .dbr-t, .dbr-m, .mq-t, .mq-m, .stp, .tl-item, .field input,
+.field textarea, .field select, .btn, .seg, .tab, .rail-item, .chip, .badge,
+.modal, .toast, .toolbar, .pi-name, .pick, .vk, .kvgrid b, .kvgrid span {
+  font-family: "SimSun", "宋体", "Songti SC", "STSong", "Noto Serif CJK SC", serif;
+}
+
+/* 标题、按钮标签用黑体，层级更清楚 */
+.brand b, .card-h h3, .pagehead h1, .seg.on, .btn.primary,
+.plan-h b, .mq-no, .tb-state, .scr-h span:first-child, .dis-head h1 {
+  font-family: "SimHei", "黑体", "Heiti SC", "Microsoft YaHei", sans-serif;
+}
+
+/* 数字、时间、票数保持等宽，避免跳动 */
+.tm-v, .top-timer, .pi-t, .pi-c, .mqv-i, .tb-i b, .kvgrid b,
+.tbl td:first-child, .dl-no, .tl-t {
+  font-family: Consolas, "Cascadia Mono", "Courier New", monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 宋体在屏幕上偏小，整体补半号 */
+body { font-size: 15.5px; }
+.card-b { font-size: 15.5px; }
+.clauses li { font-size: 16.5px; line-height: 1.95; }
+.tbl { font-size: 14.5px; }
+.agenda li { font-size: 15.5px; }
+.rc-name { font-size: 16px; }
+.sm, .muted.sm { font-size: 13.5px; }

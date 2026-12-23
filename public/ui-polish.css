@@ -1,0 +1,109 @@
+/* =========================================================================
+ * 第十层：UI 优化（响应式 + 视觉层级 + 空态）
+ * ========================================================================= */
+
+/* ---- 1. 小屏适配：投影电脑常见 1024×768 / 1366×768 ---- */
+@media (max-width: 1360px) {
+  .cols { grid-template-columns: 280px minmax(0, 1fr) 320px; }
+  .rail { flex: 0 0 156px; }
+  .grid12 > .span6 { grid-column: span 12; }
+  .topbar { gap: 12px; }
+  .cb-meta { display: none; }
+}
+
+@media (max-width: 1180px) {
+  .cols, .cols2, .cols3 { display: block; }
+  .cols > *, .cols2 > *, .cols3 > * { margin-bottom: 12px; }
+  .grid12 { display: block; }
+  .grid12 > * { margin-bottom: 12px; }
+  .rail { flex: 0 0 132px; }
+  .rail-item { font-size: 13.5px; padding: 7px 8px; }
+  .todo { grid-template-columns: repeat(2, 1fr); }
+  .venue-switch .vsw { padding: 0 10px; font-size: 12.5px; }
+}
+
+@media (max-width: 900px) {
+  .rail { display: none; }
+  .main { padding: 12px; }
+  .topbar { height: 52px; padding: 0 10px; }
+  .brand b { font-size: 12px; }
+  .toolbar { flex-wrap: wrap; gap: 6px; }
+  .tbl { font-size: 13px; }
+  .modal { width: 94vw !important; }
+}
+
+/* ---- 2. 顶栏收敛：按钮组统一高度与间距 ---- */
+.top-right { display: flex; align-items: center; gap: 6px; }
+.top-right .btn { height: 26px; padding: 0 10px; }
+.top-timer { font-size: 17px; padding: 1px 8px; }
+
+/* ---- 3. 卡片标题与内容层级 ---- */
+.card-h { letter-spacing: .2px; }
+.card-h h3 { font-weight: 650; }
+.card-b > .kv:first-child { margin-top: 0; }
+
+/* ---- 4. 空态：统一为一条虚线框 + 灰字，不再是大片留白 ---- */
+.none {
+  display: flex; align-items: center; justify-content: center;
+  min-height: 64px; padding: 14px;
+  color: var(--fg3); font-size: 13.5px;
+  border: 1px dashed var(--line2, #d8dde5); border-radius: 8px;
+  background: rgba(255, 255, 255, .35);
+}
+
+/* ---- 5. 表格：斑马纹 + 首列等宽 + 悬停更明显 ---- */
+.tbl tbody tr:nth-child(even) { background: rgba(255, 255, 255, .32); }
+.tbl tbody tr:hover { background: rgba(255, 255, 255, .75); }
+.tbl td:first-child { font-variant-numeric: tabular-nums; }
+
+/* ---- 6. 可点区域：统一最小可点尺寸与聚焦环 ---- */
+.btn, .seg, .tab, .pick, .pi-b, .ballot, .rail-item { min-height: 26px; }
+.btn:focus-visible, .seg:focus-visible, .pick:focus-visible,
+input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 2px solid rgba(90, 120, 200, .75);
+  outline-offset: 1px;
+}
+
+/* ---- 7. 主操作与次操作：主按钮更醒目，危险操作统一红框 ---- */
+.btn.primary { letter-spacing: .3px; }
+.btn.danger { color: #a4271b; border-color: #e3b4ae; }
+
+/* ---- 8. 列表密集区：发言顺序、点名 ---- */
+.plan-i:hover { background: rgba(255, 255, 255, .6); }
+.rc-i:active { background: rgba(255, 255, 255, .8); }
+
+/* ---- 9. 投影大屏：小屏字号自适应 ---- */
+@media (max-width: 1280px) {
+  .dis-timer, .tm-v { font-size: 40px; }
+}
+
+/* 动议卡内联表决条 */
+.mq-vote { display: flex; align-items: center; gap: 10px; margin: 2px 0 4px 0; padding: 5px 8px; border-radius: 6px; background: rgba(255,255,255,.55); border: 1px solid var(--glass-line); font-size: 12.5px; }
+.mqv-i { font-variant-numeric: tabular-nums; }
+
+
+/* 流程条：禁止压缩，保证首格文字完整显示 */
+.bar-btns { display: flex; flex-wrap: nowrap; }
+.bar-btns > .seg { flex: 0 0 auto; }
+.stepbar .seg { padding: 0 12px; }
+.stepbar .seg.on { background: #14181f; color: #fff; }
+.stepbar .seg.on .seg-n { color: #cfd6e0; }
+
+
+/* 点名行：中等屏不再挤压姓名 */
+.rc-i { flex-wrap: wrap; row-gap: 4px; }
+.rc-name { flex: 1 1 110px; min-width: 88px; }
+.rc-seg { flex: 0 0 auto; margin-left: auto; }
+@media (max-width: 1400px) {
+  .rc-seg .seg.tiny { padding: 0 9px; font-size: 12.5px; height: 28px; }
+  .rc-name { font-size: 15px; }
+  .rc-w { display: none; }
+}
+
+
+/* 细节：数值列右对齐、进度条更细、批量行间距 */
+.tb-i b, .kvgrid b, .tc-num { font-variant-numeric: tabular-nums; }
+.rc-bar, .bar { height: 5px; border-radius: 3px; }
+.btnrow.mt6 { margin-top: 8px; }
+.muted.sm { color: var(--fg3); }
+
