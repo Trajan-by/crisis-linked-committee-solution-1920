@@ -1,0 +1,66 @@
+{
+  "name": "crisis-linked-committee-solution-1920",
+  "version": "1.0.0",
+  "description": "1920 年希土战争历史联动委员会 · 会议主持与议事规则模拟软件（零依赖 Node.js 本地服务）",
+  "license": "MIT",
+  "author": "Trajan-by",
+  "private": false,
+  "type": "commonjs",
+  "main": "server.js",
+  "exports": {
+    "./rules": "./public/core-rules.js",
+    "./rules-text": "./public/rules-text.js",
+    "./seed": "./public/seed-real.js"
+  },
+  "files": [
+    "server.js",
+    "start.bat",
+    "public/",
+    "docs/ARCHITECTURE-REF.md",
+    "docs/manual.html",
+    "docs/议事规则.md",
+    "docs/使用手册.pdf",
+    "docs/使用手册.docx",
+    "test/",
+    "tools/check.js",
+    "tools/check-refs.js",
+    "tools/check-css.js",
+    "tools/export-rules-md.js",
+    "tools/build-single.js",
+    "README.md",
+    "CHANGELOG.md",
+    "CONTRIBUTING.md",
+    "CODE_OF_CONDUCT.md",
+    "SECURITY.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "start": "node server.js",
+    "check": "node tools/check.js",
+    "test": "node --test test/rules.test.js test/server.test.js test/static.test.js test/lifecycle.test.js",
+    "export:rules": "node tools/export-rules-md.js",
+    "build:single": "node tools/build-single.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Trajan-by/crisis-linked-committee-solution-1920.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Trajan-by/crisis-linked-committee-solution-1920/issues"
+  },
+  "homepage": "https://github.com/Trajan-by/crisis-linked-committee-solution-1920#readme",
+  "keywords": [
+    "mun",
+    "model-united-nations",
+    "committee",
+    "simulation",
+    "meeting",
+    "chair",
+    "rules-of-procedure",
+    "1920",
+    "greco-turkish-war"
+  ]
+}

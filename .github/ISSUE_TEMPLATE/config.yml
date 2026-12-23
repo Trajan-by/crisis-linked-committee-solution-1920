@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 安全问题（私密报告）
+    url: https://github.com/Trajan-by/crisis-linked-committee-solution-1920/security/advisories/new
+    about: 请勿在公开 issue 中披露漏洞，使用私密漏洞报告。
+  - name: 使用手册
+    url: https://github.com/Trajan-by/crisis-linked-committee-solution-1920/blob/main/docs/manual.html
+    about: 启动、界面、会议流程与规则对照。

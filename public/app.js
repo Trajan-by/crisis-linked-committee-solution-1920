@@ -690,6 +690,7 @@
     return '<header class="topbar">' +
       '<a class="brand" href="#/console"><b>' + esc(S.committee.name) + '</b></a>' +
       sw +
+      '<div class="clockbox">' +
       (function () {
         var vv = local.venue || 'uk';
         var pp = S.parliaments && S.parliaments[vv];
@@ -697,7 +698,6 @@
         return '<span class="top-timer" data-until="' + esc(pp.timer.endsAt) + '" title="' +
           esc(pp.timer.label || '计时') + '">--:--</span>';
       })() +
-      '<div class="clockbox">' +
       '<span class="cb-date">' + esc(dlabel(c.date)) + '</span>' +
       '<span class="cb-meta">第 ' + c.sessionNo + ' 会期 · 第 ' + c.round + ' 回合 · ' +
       (jump ? '跳跃中' : (c.paused ? '暂停' : '推进')) + '</span>' +
@@ -710,7 +710,7 @@
       '<button class="btn small" data-act="undo">撤销</button>' +
       '<a class="btn small" href="#/display" target="_blank">投影</a>' +
       '<button class="btn small" data-act="notices">提示' + (unread ? ' ' + unread : '') + '</button>' +
-
+      '<button class="btn small" data-act="rail" title="折叠侧栏" aria-label="折叠侧栏">≡</button>' +
       '</div></header>';
   }
 
@@ -874,6 +874,11 @@
       } else if (act === 'mode') {
         local.mode = el.dataset.id;
         try { localStorage.setItem('dsh-mode', local.mode); } catch (e) { }
+        render();
+      } else if (act === 'rail') {
+        /* 窄条模式：侧栏折叠为图标栏，选择记在 localStorage */
+        local.rail = !local.rail;
+        try { localStorage.setItem('dsh-rail', local.rail ? '1' : '0'); } catch (e) { }
         render();
       } else if (act === 'pick') {
         var nm = el.dataset.name;

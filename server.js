@@ -19,8 +19,9 @@ const PORT = Number(process.env.PORT || 8741);
 const HOST = process.env.HOST || '0.0.0.0';
 const ROOT = __dirname;
 const PUB = path.join(ROOT, 'public');
-const DATA = path.join(ROOT, 'data');
-const STATE_FILE = path.join(DATA, 'state.json');
+/* 数据目录可用 DATA_DIR 覆盖（测试、容器或希望把会议数据放到别处时使用） */
+const DATA = process.env.DATA_DIR ? path.resolve(process.env.DATA_DIR) : path.join(ROOT, 'data');
+const STATE_FILE = process.env.STATE_FILE ? path.resolve(process.env.STATE_FILE) : path.join(DATA, 'state.json');
 
 /* ======================================================== 基础工具 ==== */
 const nowISO = () => new Date().toISOString();
@@ -2689,13 +2690,13 @@ function sendJSON(res, code, obj) {
   const accept = (req && req.headers && req.headers['accept-encoding']) || '';
   if (buf.length > 2048 && /\bgzip\b/.test(accept)) {
     const gz = zlib.gzipSync(buf, { level: 6 });
-    res.writeHead(code, {
+    res.writeHead(code, Object.assign({
       'Content-Type': 'application/json; charset=utf-8',
       'Cache-Control': 'no-store',
       'Content-Encoding': 'gzip',
       'Vary': 'Accept-Encoding',
       'Content-Length': gz.length
-    });
+    }, SEC_HEADERS));
     return res.end(gz);
   }
   res.writeHead(code, Object.assign({

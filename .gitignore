@@ -14,3 +14,15 @@ docs/pv/
 .DS_Store
 Thumbs.db
 *.log
+
+# 依赖与临时产物
+node_modules/
+npm-debug.log*
+coverage/
+.nyc_output/
+*.tmp
+*.tsbuildinfo
+.env
+.env.local
+.idea/
+.vscode/

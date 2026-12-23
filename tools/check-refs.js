@@ -1,7 +1,7 @@
 /* 静态检查：命令、表单、视图名称是否都有实现（防止点击后无响应） */
 const fs = require('fs');
 const path = require('path');
-const dir = 'C:\\Users\\huboy\\DS Harness\\1920-committee-system';
+const dir = path.join(__dirname, '..');
 const pub = path.join(dir, 'public');
 
 const server = fs.readFileSync(path.join(dir, 'server.js'), 'utf8');
@@ -43,3 +43,4 @@ console.log('标签页：', [...tabKeys].join(', '));
 console.log('缺失视图：', missViews.length ? missViews : '无');
 const unused = [...cmds].filter((c) => !usedCmds.has(c));
 console.log('界面未引用的命令（信息流转等可选模块）：', unused.length + ' 个');
+if (missCmds.length || missForms.length || missViews.length) process.exitCode = 1;

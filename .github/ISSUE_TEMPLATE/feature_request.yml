@@ -1,0 +1,31 @@
+name: 功能建议
+description: 提出新功能或议事流程改进
+title: "[Feature] "
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        请尽量说明它对应《议事规则》的哪一条，或者它是纯操作体验改进。
+  - type: textarea
+    id: problem
+    attributes:
+      label: 要解决的问题
+      description: 现在哪里不方便或不完整？
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 建议的做法
+    validations:
+      required: true
+  - type: input
+    id: rule
+    attributes:
+      label: 对应规则条号（可选）
+      placeholder: 例如 第 39 条
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: 备选方案 / 补充说明（可选）
